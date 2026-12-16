@@ -1,5 +1,112 @@
-container{
-    display: flex;
-    align-items: center;
-    justify-content: center;
+body {
+    margin: 0;
+    background: #87288e url("../youthmare-bg.webp") center / 100% 100% no-repeat;
+    color: #fff7e9;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+.game-page {
+    box-sizing: border-box;
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    justify-items: center;
+    padding: 2.7vh 0 3.4vh;
+    gap: max(16px, 2.2vh);
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(26px, min(7.8vh, 6.5vw), 86px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff7e9;
+    -webkit-text-stroke: .1em #36113f;
+    paint-order: stroke fill;
+    text-shadow: 0 .065em #36113f, 0 .11em #36113f, 0 .17em .1em #54176066;
+    transform: rotate(-2deg);
+}
+
+h1::before, h1::after {
+    content: "";
+    display: inline-block;
+    width: .49em;
+    height: .61em;
+    margin-inline: .32em;
+    vertical-align: .05em;
+    background: #ffe147;
+    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+
+h1::after { vertical-align: .28em; }
+
+.game-area {
+    width: 72%;
+    max-width: 1280px;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    container-type: size;
+}
+
+.game-area iframe {
+    display: block;
+    border: 0;
+    width: min(100%, 137vh);
+    width: min(100cqw, 100cqh * 16 / 9);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #231f20;
+    box-shadow: 0 0 0 4px #321137, 0 0 0 7px #fff4e6,
+                0 9px 0 3px #401044, 0 14px 30px #32073973;
+}
+
+.game-page p {
+    margin: 0;
+    max-width: 90%;
+    font-size: clamp(14px, min(2.65vh, 2vw), 26px);
+    font-weight: bold;
+    line-height: 1.4;
+    text-shadow: 0 2px 3px #300637;
+    -webkit-text-stroke: .2em #460f50;
+    paint-order: stroke fill;
+}
+
+@media (min-aspect-ratio: 21/10) {
+    body { background-size: cover; }
+}
+
+@media (max-aspect-ratio: 3/2) {
+    body { background-size: cover; }
+    .game-area { width: 90%; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+    body { background-image: none; }
+    body::before {
+        content: "";
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100dvh;
+        height: 100vw;
+        background: url("../youthmare-bg.webp") center / cover;
+        transform: translate(-50%, -50%) rotate(90deg);
+        z-index: -1;
+    }
+    .game-page {
+        align-content: center;
+        grid-template-rows: auto 50.625vw auto;
+        gap: 4vh;
+    }
+    h1 { font-size: 10vw; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .game-page { padding: 2vh 0; gap: max(10px, 3vh); }
+    .game-area iframe {
+        box-shadow: 0 0 0 2px #321137, 0 0 0 4px #fff4e6, 0 5px 0 2px #401044;
+    }
 }
