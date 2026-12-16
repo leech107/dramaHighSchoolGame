@@ -16,41 +16,47 @@ body {
     justify-items: center;
     padding: 2.7vh 0 3.4vh;
     gap: max(16px, 2.2vh);
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.5);
 }
 
 h1 {
+    position: relative;
+    isolation: isolate;
     margin: 0;
+    padding: 0 0.25em;
+    font-family: "Gveret Levin", cursive;
     font-size: clamp(26px, min(7.8vh, 6.5vw), 86px);
-    font-weight: 900;
+    font-weight: 400;
     line-height: 1.1;
-    color: #fff7e9;
-    -webkit-text-stroke: .1em #36113f;
-    paint-order: stroke fill;
-    text-shadow: 0 .065em #36113f, 0 .11em #36113f, 0 .17em .1em #54176066;
-    transform: rotate(-2deg);
+    color: #36113f;
+    transform: rotate(-3deg);
 }
 
-h1::before, h1::after {
+/* המרקר הצהוב */
+h1::before {
     content: "";
-    display: inline-block;
-    width: .49em;
-    height: .61em;
-    margin-inline: .32em;
-    vertical-align: .05em;
-    background: #ffe147;
-    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+    position: absolute;
+    inset: 5% -3% 0;
+    background-color: #ffe554;
+    z-index: -1;
+    clip-path: polygon(
+            3% 5%, 98% 0%, 96% 12%,
+            100% 10%, 97% 85%, 99% 95%,
+            0% 100%, 3% 80%, 1% 75%
+    );
 }
 
-h1::after { vertical-align: .28em; }
-
-.game-area {
-    width: 76%;
-    max-width: 1280px;
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-    place-items: center;
-    container-type: size;
+/* הקו מתחת לכותרת */
+h1::after {
+    content: "";
+    position: absolute;
+    width: 70%;
+    height: 0.15em;
+    bottom: -0.06em;
+    left: 15%;
+    border-top: 3px solid #36113f;
+    border-radius: 50%;
+    transform: rotate(2deg);
 }
 
 .game-area iframe {
