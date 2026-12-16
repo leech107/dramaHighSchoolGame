@@ -59,6 +59,15 @@ h1::after {
     transform: rotate(2deg);
 }
 
+.game-area {
+    width: 76%;
+    max-width: 1280px;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    container-type: size;
+}
+
 .game-area iframe {
     display: block;
     border: 0;
